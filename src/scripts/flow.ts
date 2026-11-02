@@ -1,11 +1,10 @@
 // "Tell us what happened" — pre-screening flow. Ported from the approved board; multi-page specifics:
-// the Book confirmation opens the action modal first, area pages arrive with #start=<door>, and the
+// Book is a demo action (shown faded and inactive, no confirmation), area pages arrive with #start=<door>, and the
 // language change event re-renders in place. Nothing typed here is sent anywhere.
 import { T, DOORS, ORDER, RES, WARN, TIMES, LOCALE, type Lang } from '../data/flow';
 import { PEOPLE, type AreaId, type PersonId } from '../data/people';
 import { AR, BK, DOWN } from '../lib/icons';
 import { getLang } from './lang';
-import { openModal } from './modal';
 
 interface State { open: boolean; door: AreaId | null; step: number; ans: number[]; day: number | null; time: string | null; dir: 'r' | 'l' | 'none' }
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -45,13 +44,13 @@ export function initFlow(): void {
       }
     }
     if (!F.door) { armin.innerHTML = ''; return; }
-    const D = DOORS[F.door], n = D.qs.length, done = F.step >= n, booked = F.step > n;
-    const pct = booked ? 100 : Math.round(Math.min(F.step, n) / n * 100);
+    const D = DOORS[F.door], n = D.qs.length, done = F.step >= n;
+    const pct = Math.round(Math.min(F.step, n) / n * 100);
     let body = '';
     if (!done) {
       const Q = D.qs[F.step];
       body = `<h3>${Q.q[lang]}</h3><div class="opts">${Q.o.map((o, i) => `<button class="opt${F.ans[F.step] === i ? ' on' : ''}" data-ans="${i}" type="button">${o[lang]}${AR}</button>`).join('')}</div>`;
-    } else if (!booked) {
+    } else {
       const R = RES[F.door][lang], L = PEOPLE[lawyerFor(F.door)];
       let w = '';
       F.ans.forEach((a, i) => { const x = WARN[`${F.door}:${i}:${a}`]; if (x) w += `<div class="warn">${x[lang]}</div>`; });
@@ -62,10 +61,7 @@ export function initFlow(): void {
         <div class="slots"><div class="row days" role="group" aria-label="${t('day')}">${days.map((d, i) => `<button class="slot" data-day="${i}" aria-pressed="${F.day === i}" type="button">${fmtDay(d)}</button>`).join('')}</div>
         <div class="row times" role="group" aria-label="${t('time')}">${TIMES.map(h => `<button class="slot" data-time="${h}" aria-pressed="${F.time === h}" type="button">${h}</button>`).join('')}</div></div>
         <div class="fields"><input id="f-name" placeholder="${t('name')}" aria-label="${t('name')}" autocomplete="name"><input id="f-phone" placeholder="${t('phone')}" aria-label="${t('phone')}" autocomplete="tel" inputmode="tel"><input id="f-email" placeholder="${t('email')}" aria-label="${t('email')}" autocomplete="email" inputmode="email">
-        <button class="btn light" id="bookBtn" type="button">${t('book')} ${AR}</button><p class="fee">${t('first')}${F.door === 'injury' ? ' ' + t('piFee') : ''}</p></div></div>`;
-    } else {
-      const L = PEOPLE[lawyerFor(F.door)], d = workDays(5)[F.day ?? 0];
-      body = `<div class="res"><h3>${t('doneH')}</h3><p>${(T[lang].doneP)(L.name, fmtDay(d, true), F.time || '')}</p><div class="match"><img src="${cards[L.id]}" alt="" width="52" height="52"><div><b>${L.name}</b></div></div><button class="btn light restart" id="restart" type="button">${t('start')}</button></div>`;
+        <button class="btn light" id="bookBtn" type="button" disabled>${t('book')} ${AR}</button><p class="fee">${t('first')}${F.door === 'injury' ? ' ' + t('piFee') : ''}</p></div></div>`;
     }
     armin.classList.remove('tight', 'tighter');
     armin.innerHTML = `<div class="qhead"><button class="qback" id="qback" type="button">${BK} ${t('back')}</button><span>${done ? D.sub[lang] : `${t('q')} ${F.step + 1} ${t('of')} ${n}`}</span><span class="bar"><i style="width:${pct}%"></i></span></div><div class="qbody in-${F.dir}">${body}</div>`;
@@ -124,15 +120,6 @@ export function initFlow(): void {
     if (el.closest('#qback')) { if (F.step === 0) { F.door = null; } else { F.step = Math.max(0, Math.min(F.step, DOORS[F.door!].qs.length) - 1); } F.dir = 'l'; renderStage(); return; }
     const dy = el.closest<HTMLElement>('[data-day]'); if (dy) { F.day = +dy.dataset.day!; keep(); return; }
     const tm = el.closest<HTMLElement>('[data-time]'); if (tm) { F.time = tm.dataset.time!; keep(); return; }
-    if (el.closest('#bookBtn')) {
-      const nm = document.getElementById('f-name') as HTMLInputElement;
-      if (F.day == null || !F.time) { armin.querySelector('.slots')?.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 260 }); return; }
-      if (!nm.value.trim()) { nm.focus(); return; }
-      const L = PEOPLE[lawyerFor(F.door!)], d = workDays(5)[F.day];
-      openModal('book', { name: L.name, day: fmtDay(d, true), time: F.time }, () => { F.step = DOORS[F.door!].qs.length + 1; F.dir = 'r'; renderStage(); });
-      return;
-    }
-    if (el.closest('#restart')) { F = { open: true, door: null, step: 0, ans: [], day: null, time: null, dir: 'l' }; renderStage(); }
   });
 
   // language change: re-render in place (no slide)

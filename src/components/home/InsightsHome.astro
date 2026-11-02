@@ -32,5 +32,23 @@ const a0 = INS[0], p0 = PEOPLE[a0.who];
     list.querySelectorAll('[data-ins]').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', String(j === i)); });
     slideEv();
   }
-  list.addEventListener('click', e => { const b = e.target.closest('[data-ins]'); if (b) setIns(+b.dataset.ins); });
+  // phone: the reader sits above the list, so a tap further down would change the article out of view. Glide back up
+  // until the "Insights" heading shows under the header and the new article is read from its start.
+  const head = document.querySelector('#insights .h2'), top = document.getElementById('top');
+  let raf = 0;
+  function toHead() {
+    if (!head || !matchMedia('(max-width: 767px)').matches) return;
+    const gap = (top ? top.getBoundingClientRect().bottom : 84) + 24, y = head.getBoundingClientRect().top;
+    if (y >= gap) return;
+    const from = scrollY, dy = y - gap;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, from + dy); return; }
+    const ms = Math.min(1100, Math.max(550, Math.abs(dy) * 0.6)), t0 = performance.now();
+    const ease = k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    cancelAnimationFrame(raf);
+    const step = now => { const k = Math.min(1, (now - t0) / ms); scrollTo(0, from + dy * ease(k)); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  }
+  addEventListener('touchstart', () => cancelAnimationFrame(raf), { passive: true });
+  addEventListener('wheel', () => cancelAnimationFrame(raf), { passive: true });
+  list.addEventListener('click', e => { const b = e.target.closest('[data-ins]'); if (b) { setIns(+b.dataset.ins); toHead(); } });
 </script>

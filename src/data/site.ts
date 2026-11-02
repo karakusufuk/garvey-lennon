@@ -20,9 +20,6 @@ export const SITE = {
   year: 2026,
 } as const;
 
-// The action-moment modal links here ("See how it works →").
-export const CASE_STUDY_URL = 'https://ufuk.ie/work/garvey-lennon';
-
 // Memberships photo. Blackhall Place is still expected; until the file exists the team photo is used.
 // To swap later: drop `blackhall-3x2.jpg` into src/assets and change this one constant.
 export const MEMBERSHIPS_PHOTO = 'blackhall-3x2.jpg';

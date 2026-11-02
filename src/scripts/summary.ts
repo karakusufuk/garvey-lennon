@@ -1,6 +1,8 @@
 // The written summary: headings type themselves and the lines draw as the section scrolls into view (board logic,
 // desktop threshold moved from 0.42 to 0.34 so it starts about half a second of scrolling later and still completes
-// when the section is centred). Parallax and the lift-on-hover are desktop only; reduced motion shows the final state.
+// when the section is centred). Phone: the writing waits for the paper itself — it starts as the paper's top passes the
+// middle of the screen and finishes as it nears the header. Parallax and the lift-on-hover are desktop only; reduced
+// motion shows the final state.
 import { HOW } from '../data/insights';
 
 export function initSummary(): void {
@@ -9,6 +11,7 @@ export function initSummary(): void {
   const heads = [...paper.querySelectorAll<HTMLElement>('.tw')], groups = [...paper.querySelectorAll<HTMLElement>('.lines')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 1024px)');
+  const phone = matchMedia('(max-width: 767px)');
 
   function setHow(i: number): void {
     paper!.querySelectorAll<HTMLElement>('[data-h]').forEach(b => b.classList.toggle('on', +b.dataset.h! === i));
@@ -24,11 +27,16 @@ export function initSummary(): void {
     const thr = desktop.matches ? 0.34 : 0.42;
     let p = reduce.matches ? 1 : Math.max(0, Math.min(1, 1 - d / thr));
     if (d < 0) p = 1;
+    const pText = p;   // the heading above the paper keeps the section-based fade on every width
+    if (phone.matches && !reduce.matches) {
+      const top = paper!.getBoundingClientRect().top, from = vh / 2, to = Math.min(from - 120, 84 + 40);   // 84 = header
+      p = Math.max(0, Math.min(1, (from - top) / (from - to)));
+    }
     const parallax = desktop.matches && !reduce.matches;
     const ty = parallax ? (d > 0 ? d * 220 : d * 320) : 0;
     paper!.style.setProperty('--ty', ty + 'px');
     paper!.style.setProperty('--br', String(parallax && d < 0 ? 1 + Math.min(.07, -d * .12) : 1));
-    const tp = reduce.matches ? 1 : Math.max(0, Math.min(1, p * 1.6));
+    const tp = reduce.matches ? 1 : Math.max(0, Math.min(1, pText * 1.6));
     txt!.style.opacity = String(tp);
     txt!.style.transform = `translateY(${(1 - tp) * 24}px)`;
     const seg = p * heads.length;

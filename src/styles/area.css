@@ -26,7 +26,7 @@
 .ltabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:28px;background:var(--stone);border-radius:var(--r);padding:6px}
 .ltabs>.ind{background:var(--green);box-shadow:0 10px 20px -12px rgba(30,40,50,.5);border-radius:calc(var(--r) - 4px)}
 .ltabs button{height:56px;border-radius:calc(var(--r) - 4px);font-size:15px;font-weight:600;color:var(--ink-2);padding:0 8px;line-height:1.2;transition:color .35s;text-align:center}
-.ltabs button:hover{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.ltabs button:hover{color:var(--ink)}}
 .ltabs button.on{color:var(--on-green)}
 .ltabs:not(.ready) button.on{background:var(--green)}
 /* every pane sits in the same grid cell, so the panel is as tall as the longest one and never changes with the tab */

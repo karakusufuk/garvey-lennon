@@ -59,7 +59,7 @@
 .ilist-page b{font-weight:500;font-size:28px;line-height:1.12;letter-spacing:-.02em;transition:color .2s}
 .ilist-page p{color:var(--ink-2);font-size:15px}
 .ilist-page span{font-size:13px;color:var(--ink-3);font-weight:500}
-.ilist-page a.irow:hover b{color:var(--green)}
+@media (hover:hover) and (pointer:fine){.ilist-page a.irow:hover b{color:var(--green)}}
 .ilist-page .irow.hide{display:none}
 
 .article{max-width:720px;margin:0 auto}
