@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site';
 interface Props { title: string; description?: string; bodyClass?: string }
-const { title, description = 'Garvey Lennon, solicitors in Dublin 2. Family law, employment law, copyright and personal injury. English, Polish and Portuguese.', bodyClass } = Astro.props;
+const { title, description = 'Garvey Lennon, solicitors in Dublin. Family law, employment law, copyright and personal injury. English, Polish and Portuguese.', bodyClass } = Astro.props;
 const fullTitle = title === SITE.name ? title : `${title} · ${SITE.name}`;
 ---
 <!doctype html>

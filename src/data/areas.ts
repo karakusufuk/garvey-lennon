@@ -16,7 +16,7 @@ export const AREAS: Record<AreaId, Area> = {
     id: 'family', slug: '/family-law/', title: 'Family law', line: 'Separating? We start with what happens to the children.', team: ['siobhan'],
     handle: [['Separation and divorce', 'The family home, pensions, the agreement'], ['Children', 'Where they live and time with each parent'], ['Cohabitants', 'Rights when you never married'], ['Guardianship', 'For unmarried fathers and grandparents'], ['Maintenance', 'Setting it, enforcing it, changing it'], ['Safety orders', 'Barring, safety and protection orders']],
     qa: [['How long before a divorce?', 'You must have lived apart for two of the previous three years. A judicial separation can be sought after one year apart.'], ['Do we have to go to court?', 'Not always. Many couples agree terms through mediation, which the Legal Aid Board offers free, and have the court approve them.'], ['Who decides where the children live?', 'If you can’t agree, the court does, and the only test is the children’s best interests.']],
-    alert: '<b>If you or your children are in danger now,</b> call 999 or 112. For a protection order today, phone 01 234 5180 and say it is urgent.',
+    alert: '<b>If you or your children are in danger now,</b> call 999 or 112. For a protection order today, phone 020 910 5180 and say it is urgent.',
   },
   employment: {
     id: 'employment', slug: '/employment-law/', title: 'Employment law', line: 'Dismissed? The clock started on your last day.', team: ['declan', 'rafael'],

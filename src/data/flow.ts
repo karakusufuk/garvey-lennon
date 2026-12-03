@@ -112,7 +112,7 @@ export const WARN: Record<string, L3> = {
   'employment:2:0': { en: 'Unfair dismissal usually needs a year’s service. Discrimination, whistleblowing and pregnancy-related dismissals don’t.', pl: 'Skarga o niesłuszne zwolnienie zwykle wymaga roku zatrudnienia. Nie dotyczy to dyskryminacji, sygnalistów ani zwolnienia z powodu ciąży.', pt: 'A demissão injusta normalmente exige um ano de serviço. Discriminação, denúncia de irregularidades e demissão ligada à gravidez não exigem.' },
   'injury:1:2': { en: 'You are close to the two-year limit. Book this week.', pl: 'Zbliża się termin dwóch lat. Umów się w tym tygodniu.', pt: 'O prazo de dois anos está perto. Agende esta semana.' },
   'injury:1:3': { en: 'The two-year limit may have passed. Sometimes it runs from when you knew about the injury. Book soon so we can check.', pl: 'Termin dwóch lat mógł minąć. Czasem liczy się od dnia, w którym uraz został rozpoznany. Umów się szybko.', pt: 'O prazo de dois anos pode ter passado. Às vezes conta a partir de quando você soube da lesão. Agende logo.' },
-  'family:3:1': { en: 'If the hearing is within two weeks, phone 01 234 5180 instead.', pl: 'Jeśli rozprawa jest w ciągu dwóch tygodni, zadzwoń: 01 234 5180.', pt: 'Se a audiência for em menos de duas semanas, ligue para 01 234 5180.' },
+  'family:3:1': { en: 'If the hearing is within two weeks, phone 020 910 5180 instead.', pl: 'Jeśli rozprawa jest w ciągu dwóch tygodni, zadzwoń: 020 910 5180.', pt: 'Se a audiência for em menos de duas semanas, ligue para 020 910 5180.' },
 };
 
 export const TIMES = ['09:30', '11:00', '12:30', '14:30', '16:00'];

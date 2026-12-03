@@ -41,7 +41,7 @@ export const LEADS: Record<AreaId, string> = {
 export const PEOPLE: Record<PersonId, Person> = {
   siobhan: {
     id: 'siobhan', name: 'Siobhan Garvey', first: 'Siobhan', role: 'Partner', areas: ['family'], langs: ['English'],
-    phone: '01 234 5181', email: 's.garvey@garveylennon.ufuk.ie',
+    phone: '020 910 5181', email: 's.garvey@garveylennon.ufuk.ie',
     said: 'Most people who come to me want one thing first: to know what happens to the children.',
     about: 'Siobhan has worked in family law since 2001 and co-founded the firm in 2009. She is an accredited mediator and a collaborative practitioner, and she still goes to court herself when a case needs it.',
     cases: ['Separation and divorce', 'Where children live and time with each parent', 'Cohabitants who never married', 'Guardianship for unmarried fathers', 'Maintenance', 'Domestic violence orders'],
@@ -50,7 +50,7 @@ export const PEOPLE: Record<PersonId, Person> = {
   },
   declan: {
     id: 'declan', name: 'Declan Lennon', first: 'Declan', role: 'Managing partner', areas: ['employment', 'injury'], langs: ['English'],
-    phone: '01 234 5182', email: 'd.lennon@garveylennon.ufuk.ie',
+    phone: '020 910 5182', email: 'd.lennon@garveylennon.ufuk.ie',
     said: 'The first thing I check is a date. Most employment claims have six months, and people lose them by waiting.',
     about: 'Declan has acted for employees and injured people since 1995. He co-founded the firm in 2009, runs its employment work and supervises every personal injury file.',
     cases: ['Unfair and constructive dismissal', 'Redundancy disputes', 'Bullying, harassment and discrimination', 'Settlement agreements', 'Road traffic and workplace accidents', 'Injuries Resolution Board applications'],
@@ -59,7 +59,7 @@ export const PEOPLE: Record<PersonId, Person> = {
   },
   marta: {
     id: 'marta', name: 'Marta Kowalska', first: 'Marta', role: 'Partner', areas: ['copyright'], langs: ['English', 'Polish'],
-    phone: '01 234 5183', email: 'm.kowalska@garveylennon.ufuk.ie',
+    phone: '020 910 5183', email: 'm.kowalska@garveylennon.ufuk.ie',
     said: 'Most people find their work somewhere it shouldn’t be. Usually a well-written letter is enough.',
     about: 'Marta qualified as a radca prawny in Warsaw before qualifying as a solicitor in Ireland in 2014. She acts for illustrators, photographers, writers and developers, in English and in Polish.',
     cases: ['Work used without permission', 'Cease-and-desist letters and takedowns', 'Licences and commission contracts', 'Ownership of work made for clients', 'Trade marks', 'Polish-speaking clients'],
@@ -68,7 +68,7 @@ export const PEOPLE: Record<PersonId, Person> = {
   },
   rafael: {
     id: 'rafael', name: 'Rafael Souza', first: 'Rafael', role: 'Associate solicitor', areas: ['injury', 'employment'], langs: ['English', 'Portuguese'],
-    phone: '01 234 5184', email: 'r.souza@garveylennon.ufuk.ie',
+    phone: '020 910 5184', email: 'r.souza@garveylennon.ufuk.ie',
     said: 'I explain each step in Portuguese, then put it in writing in English.',
     about: 'Rafael practised as an advogado in São Paulo, then sat the FE-1 exams and qualified in Ireland in 2022. He works on personal injury and employment files with Declan.',
     cases: ['Road traffic accidents', 'Accidents at work', 'Injuries Resolution Board applications', 'Unpaid wages', 'Dismissal of permit holders', 'Portuguese-speaking clients'],
