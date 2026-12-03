@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import { SITE, LEGAL_LINES, DEMO_LINES } from '../data/site';
 import { AREA_ORDER, AREAS } from '../data/areas';
-const tel = 'tel:+353' + SITE.phone.replace(/\s/g, '').replace(/^0/, '');
+const tel = 'tel:' + SITE.phone.replace(/\s/g, '');
 ---
 <footer>
   <div class="wrap">

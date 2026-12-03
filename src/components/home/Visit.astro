@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { DOOR_16x9 } from '../../lib/images';
 import { SITE } from '../../data/site';
 import { EXT } from '../../lib/icons';
-const tel = 'tel:+353' + SITE.phone.replace(/\s/g, '').replace(/^0/, '');
+const tel = 'tel:' + SITE.phone.replace(/\s/g, '');
 ---
 <div class="band b-stone" id="visit">
   <div class="wrap visit">
